@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AQ1: Countries & Cities Air Quality — TT7L_G8</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>🌍 Which countries & cities have the most dangerous air quality globally?</h1>
+    <p class="subtitle">Analytical Question 1 (AQ1) — Leticia Lai · TT7L_G8 · CDS6324</p>
+  </header>
+
+  <div class="aqi-legend">
+    <span class="legend-label">AQI Scale:</span>
+    <span class="aqi-chip good">Good ≤50</span>
+    <span class="aqi-chip moderate">Moderate ≤100</span>
+    <span class="aqi-chip sensitive">Sensitive ≤150</span>
+    <span class="aqi-chip unhealthy">Unhealthy ≤200</span>
+    <span class="aqi-chip very-unhealthy">Very Unhealthy ≤300</span>
+    <span class="aqi-chip hazardous">Hazardous &gt;300</span>
+  </div>
+
+  <!-- Chart 1: Choropleth Map -->
+  <section class="section">
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <div>
+          <h2>Chart 1: Global AQI by Country (Choropleth Map)</h2>
+          <p class="chart-desc">Hover over countries · Zoom & pan · Click to filter cities below</p>
+        </div>
+      </div>
+      <div id="chart-map"></div>
+    </div>
+  </section>
+
+  <!-- Chart 2: Animated Bar Chart -->
+  <section class="section">
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <div>
+          <h2>Chart 2: Top 15 Most Polluted Cities (Animated Bar Chart)</h2>
+          <p class="chart-desc">Smooth animation when country is clicked on map · Hover for details</p>
+        </div>
+      </div>
+      <div class="controls">
+        <label>Filter by continent: 
+          <select id="filter-continent">
+            <option value="All">All</option>
+            <option value="Asia">Asia</option>
+            <option value="Africa">Africa</option>
+            <option value="Americas">Americas</option>
+            <option value="Europe">Europe</option>
+            <option value="Middle East">Middle East</option>
+            <option value="Oceania">Oceania</option>
+          </select>
+        </label>
+        <button id="btn-reset">Reset</button>
+      </div>
+      <div id="chart-bar"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Data: <a href="https://www.kaggle.com/datasets/hasibalmuzdadid/global-air-pollution-dataset" target="_blank">Global Air Pollution Dataset (Kaggle)</a></p>
+    <p>Built with D3.js · HTML5 · CSS3</p>
+  </footer>
+
+  <div id="tooltip"></div>
+
+  <script src="js/leticia.js"></script>
+</body>
+</html>
